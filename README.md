@@ -8,8 +8,8 @@
    - How to use GitHub properly!
 
    ## 📫 Reach Me
-   - Email: your.email@example.com
-   - Location: Your City
+   - Email: emanilyas306@gmail.com
+   - Location:Vehari
 
    ## ⚡ Fun Fact
    I just created my first GitHub profile README!# EmanIlyas
