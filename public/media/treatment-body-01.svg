@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-label="Contouring">
+  <defs>
+    <linearGradient id="bgtreatmentbody01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf8f5" />
+      <stop offset="55%" stop-color="#ece5db" />
+      <stop offset="100%" stop-color="#d6cbbc" />
+    </linearGradient>
+    <filter id="graintreatmentbody01" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="30" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softtreatmentbody01"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bgtreatmentbody01)" />
+  <g filter="url(#softtreatmentbody01)">
+    <circle cx="5" cy="833" r="357" fill="#faf8f5" opacity="0.31" />
+    <circle cx="272" cy="648" r="650" fill="#ece5db" opacity="0.38" />
+    <circle cx="903" cy="602" r="400" fill="#d6cbbc" opacity="0.24" />
+    <circle cx="108" cy="549" r="751" fill="#faf8f5" opacity="0.35" />
+  </g>
+  <g>
+    <path d="M0 286 Q 500 61 1000 286" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 682 Q 500 415 1000 682" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 964 Q 500 608 1000 964" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1250" filter="url(#graintreatmentbody01)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="650" font-size="75" text-anchor="middle" opacity="0.72">Contouring</text>
+    <text x="500" y="725" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">MAISON ESTHÉTIQUE</text>
+  </g>
+</svg>

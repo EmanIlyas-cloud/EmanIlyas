@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125" role="img" aria-label="E. M.">
+  <defs>
+    <linearGradient id="bgdoctor01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1ece4" />
+      <stop offset="55%" stop-color="#ded5c7" />
+      <stop offset="100%" stop-color="#bfb2a0" />
+    </linearGradient>
+    <filter id="graindoctor01" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="70" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softdoctor01"><feGaussianBlur stdDeviation="75" /></filter>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bgdoctor01)" />
+  <g filter="url(#softdoctor01)">
+    <circle cx="155" cy="413" r="469" fill="#f1ece4" opacity="0.29" />
+    <circle cx="192" cy="170" r="403" fill="#ded5c7" opacity="0.28" />
+    <circle cx="95" cy="189" r="667" fill="#bfb2a0" opacity="0.29" />
+    <circle cx="311" cy="963" r="520" fill="#f1ece4" opacity="0.51" />
+  </g>
+  <g>
+    <path d="M0 275 Q 450 -2 900 275" fill="none" stroke="#bfb2a0" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 500 Q 450 290 900 500" fill="none" stroke="#bfb2a0" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 851 Q 450 618 900 851" fill="none" stroke="#bfb2a0" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="900" height="1125" filter="url(#graindoctor01)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="450" y="585" font-size="68" text-anchor="middle" opacity="0.72">E. M.</text>
+    <text x="450" y="653" font-family="Helvetica, Arial, sans-serif" font-size="25" letter-spacing="11" text-anchor="middle" opacity="0.55">PRACTITIONER</text>
+  </g>
+</svg>

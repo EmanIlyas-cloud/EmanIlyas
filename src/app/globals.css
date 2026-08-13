@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens — "Maison Esthétique"
+   A restrained editorial palette: warm porcelain grounds, ink typography and a
+   single champagne accent. Colours are authored in oklch so lightness ramps stay
+   perceptually even across the light and dark themes.
+--------------------------------------------------------------------------- */
+
+:root {
+  --radius: 0.25rem;
+
+  /* Neutral ground */
+  --porcelain: oklch(0.985 0.005 85);
+  --ivory: oklch(0.965 0.011 84);
+  --linen: oklch(0.932 0.014 82);
+  --stone: oklch(0.86 0.014 80);
+  --ash: oklch(0.62 0.012 75);
+  --graphite: oklch(0.36 0.012 60);
+  --ink: oklch(0.19 0.012 50);
+  --obsidian: oklch(0.145 0.01 45);
+
+  /* Accents */
+  --champagne: oklch(0.79 0.075 82);
+  --champagne-deep: oklch(0.68 0.086 75);
+  --blush: oklch(0.9 0.03 30);
+  --sage: oklch(0.76 0.03 150);
+
+  --background: var(--porcelain);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--porcelain);
+  --secondary: var(--ivory);
+  --secondary-foreground: var(--graphite);
+  --muted: var(--ivory);
+  --muted-foreground: var(--ash);
+  --accent: var(--champagne);
+  --accent-foreground: var(--obsidian);
+  --destructive: oklch(0.58 0.19 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.62 0.11 150);
+  --warning: oklch(0.79 0.13 78);
+  --border: oklch(0.9 0.008 80);
+  --input: oklch(0.9 0.008 80);
+  --ring: var(--champagne-deep);
+
+  --surface-glass: oklch(1 0 0 / 62%);
+  --surface-glass-border: oklch(1 0 0 / 45%);
+  --shadow-elevated: 0 1px 2px oklch(0.19 0.012 50 / 4%), 0 12px 40px oklch(0.19 0.012 50 / 6%);
+}
+
+.dark {
+  --background: var(--obsidian);
+  --foreground: oklch(0.94 0.008 85);
+  --card: oklch(0.19 0.01 48);
+  --card-foreground: oklch(0.94 0.008 85);
+  --popover: oklch(0.19 0.01 48);
+  --popover-foreground: oklch(0.94 0.008 85);
+  --primary: oklch(0.94 0.008 85);
+  --primary-foreground: var(--obsidian);
+  --secondary: oklch(0.24 0.01 48);
+  --secondary-foreground: oklch(0.88 0.008 85);
+  --muted: oklch(0.24 0.01 48);
+  --muted-foreground: oklch(0.66 0.012 78);
+  --accent: var(--champagne);
+  --accent-foreground: var(--obsidian);
+  --border: oklch(0.3 0.01 55);
+  --input: oklch(0.32 0.01 55);
+  --ring: var(--champagne);
+
+  --surface-glass: oklch(0.22 0.01 48 / 62%);
+  --surface-glass-border: oklch(0.9 0.01 85 / 12%);
+  --shadow-elevated: 0 1px 2px oklch(0 0 0 / 30%), 0 16px 48px oklch(0 0 0 / 40%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-porcelain: var(--porcelain);
+  --color-ivory: var(--ivory);
+  --color-linen: var(--linen);
+  --color-stone: var(--stone);
+  --color-ash: var(--ash);
+  --color-graphite: var(--graphite);
+  --color-ink: var(--ink);
+  --color-obsidian: var(--obsidian);
+  --color-champagne: var(--champagne);
+  --color-champagne-deep: var(--champagne-deep);
+  --color-blush: var(--blush);
+  --color-sage: var(--sage);
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+
+  --shadow-elevated: var(--shadow-elevated);
+  --tracking-luxe: 0.24em;
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  /* Lenis drives scrolling on pages that mount the smooth-scroll provider. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-champagne);
+    color: var(--color-obsidian);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-stone);
+    border-radius: 9999px;
+    border: 3px solid var(--color-background);
+  }
+
+  /* Honour the OS motion preference everywhere, including third-party CSS. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-luxe {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    max-width: 90rem;
+  }
+
+  @media (min-width: 1024px) {
+    .container-luxe {
+      padding-inline: 3rem;
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .container-luxe {
+      max-width: 108rem;
+    }
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-luxe);
+    color: var(--color-muted-foreground);
+  }
+
+  .glass {
+    background: var(--surface-glass);
+    border: 1px solid var(--surface-glass-border);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-border) 20%,
+      var(--color-border) 80%,
+      transparent
+    );
+  }
+
+  /* Animated underline used by nav links and inline editorial links. */
+  .link-underline {
+    position: relative;
+  }
+
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-luxe);
+  }
+
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

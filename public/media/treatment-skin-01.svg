@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-label="Rejuvenation">
+  <defs>
+    <linearGradient id="bgtreatmentskin01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7ede6" />
+      <stop offset="55%" stop-color="#c3d1c2" />
+      <stop offset="100%" stop-color="#95a894" />
+    </linearGradient>
+    <filter id="graintreatmentskin01" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="45" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softtreatmentskin01"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bgtreatmentskin01)" />
+  <g filter="url(#softtreatmentskin01)">
+    <circle cx="727" cy="1183" r="479" fill="#e7ede6" opacity="0.38" />
+    <circle cx="598" cy="133" r="383" fill="#c3d1c2" opacity="0.28" />
+    <circle cx="299" cy="972" r="732" fill="#95a894" opacity="0.48" />
+    <circle cx="699" cy="15" r="645" fill="#e7ede6" opacity="0.25" />
+  </g>
+  <g>
+    <path d="M0 358 Q 500 29 1000 358" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 580 Q 500 308 1000 580" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 959 Q 500 608 1000 959" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1250" filter="url(#graintreatmentskin01)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="650" font-size="75" text-anchor="middle" opacity="0.72">Rejuvenation</text>
+    <text x="500" y="725" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">MAISON ESTHÉTIQUE</text>
+  </g>
+</svg>

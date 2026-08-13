@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250" role="img" aria-label="IV Nutrition">
+  <defs>
+    <linearGradient id="bgtreatmentwellness01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7ede6" />
+      <stop offset="55%" stop-color="#c3d1c2" />
+      <stop offset="100%" stop-color="#95a894" />
+    </linearGradient>
+    <filter id="graintreatmentwellness01" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="39" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softtreatmentwellness01"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#bgtreatmentwellness01)" />
+  <g filter="url(#softtreatmentwellness01)">
+    <circle cx="583" cy="835" r="640" fill="#e7ede6" opacity="0.26" />
+    <circle cx="386" cy="1140" r="535" fill="#c3d1c2" opacity="0.49" />
+    <circle cx="845" cy="367" r="668" fill="#95a894" opacity="0.49" />
+    <circle cx="978" cy="939" r="619" fill="#e7ede6" opacity="0.30" />
+  </g>
+  <g>
+    <path d="M0 268 Q 500 89 1000 268" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 677 Q 500 512 1000 677" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 936 Q 500 609 1000 936" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1250" filter="url(#graintreatmentwellness01)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="650" font-size="75" text-anchor="middle" opacity="0.72">IV Nutrition</text>
+    <text x="500" y="725" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">MAISON ESTHÉTIQUE</text>
+  </g>
+</svg>

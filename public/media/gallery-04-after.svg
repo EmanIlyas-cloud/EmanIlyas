@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300" role="img" aria-label="After">
+  <defs>
+    <linearGradient id="bggallery04after" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d2" />
+      <stop offset="55%" stop-color="#d9bd8c" />
+      <stop offset="100%" stop-color="#b9945c" />
+    </linearGradient>
+    <filter id="graingallery04after" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="83" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softgallery04after"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1300" fill="url(#bggallery04after)" />
+  <g filter="url(#softgallery04after)">
+    <circle cx="449" cy="307" r="782" fill="#f3e8d2" opacity="0.43" />
+    <circle cx="549" cy="365" r="789" fill="#d9bd8c" opacity="0.38" />
+    <circle cx="617" cy="999" r="753" fill="#b9945c" opacity="0.32" />
+    <circle cx="238" cy="1103" r="543" fill="#f3e8d2" opacity="0.47" />
+  </g>
+  <g>
+    <path d="M0 330 Q 500 -39 1000 330" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 703 Q 500 313 1000 703" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 964 Q 500 625 1000 964" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1300" filter="url(#graingallery04after)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="676" font-size="75" text-anchor="middle" opacity="0.72">After</text>
+    <text x="500" y="754" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">CASE 04</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1350" viewBox="0 0 1000 1350" role="img" aria-label="After">
+  <defs>
+    <linearGradient id="bggallery06after" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d2" />
+      <stop offset="55%" stop-color="#d9bd8c" />
+      <stop offset="100%" stop-color="#b9945c" />
+    </linearGradient>
+    <filter id="graingallery06after" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="1" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softgallery06after"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1350" fill="url(#bggallery06after)" />
+  <g filter="url(#softgallery06after)">
+    <circle cx="694" cy="18" r="528" fill="#f3e8d2" opacity="0.32" />
+    <circle cx="593" cy="257" r="607" fill="#d9bd8c" opacity="0.25" />
+    <circle cx="144" cy="262" r="462" fill="#b9945c" opacity="0.34" />
+    <circle cx="370" cy="169" r="398" fill="#f3e8d2" opacity="0.37" />
+  </g>
+  <g>
+    <path d="M0 382 Q 500 163 1000 382" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 696 Q 500 451 1000 696" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 940 Q 500 756 1000 940" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1350" filter="url(#graingallery06after)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="702" font-size="75" text-anchor="middle" opacity="0.72">After</text>
+    <text x="500" y="783" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">CASE 06</text>
+  </g>
+</svg>

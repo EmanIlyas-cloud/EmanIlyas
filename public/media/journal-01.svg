@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="The Journal">
+  <defs>
+    <linearGradient id="bgjournal01" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#faf8f5" />
+      <stop offset="55%" stop-color="#ece5db" />
+      <stop offset="100%" stop-color="#d6cbbc" />
+    </linearGradient>
+    <filter id="grainjournal01" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softjournal01"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bgjournal01)" />
+  <g filter="url(#softjournal01)">
+    <circle cx="719" cy="309" r="492" fill="#faf8f5" opacity="0.30" />
+    <circle cx="1405" cy="272" r="423" fill="#ece5db" opacity="0.42" />
+    <circle cx="78" cy="889" r="473" fill="#d6cbbc" opacity="0.49" />
+    <circle cx="1298" cy="931" r="673" fill="#faf8f5" opacity="0.32" />
+  </g>
+  <g>
+    <path d="M0 224 Q 800 -80 1600 224" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 557 Q 800 421 1600 557" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 792 Q 800 528 1600 792" fill="none" stroke="#d6cbbc" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1600" height="1000" filter="url(#grainjournal01)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="800" y="520" font-size="75" text-anchor="middle" opacity="0.72">The Journal</text>
+    <text x="800" y="580" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">NO. 01</text>
+  </g>
+</svg>

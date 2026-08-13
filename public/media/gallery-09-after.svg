@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1400" viewBox="0 0 1000 1400" role="img" aria-label="After">
+  <defs>
+    <linearGradient id="bggallery09after" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d2" />
+      <stop offset="55%" stop-color="#d9bd8c" />
+      <stop offset="100%" stop-color="#b9945c" />
+    </linearGradient>
+    <filter id="graingallery09after" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="68" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softgallery09after"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1400" fill="url(#bggallery09after)" />
+  <g filter="url(#softgallery09after)">
+    <circle cx="711" cy="650" r="421" fill="#f3e8d2" opacity="0.31" />
+    <circle cx="651" cy="347" r="767" fill="#d9bd8c" opacity="0.50" />
+    <circle cx="977" cy="249" r="399" fill="#b9945c" opacity="0.29" />
+    <circle cx="517" cy="1159" r="542" fill="#f3e8d2" opacity="0.50" />
+  </g>
+  <g>
+    <path d="M0 390 Q 500 53 1000 390" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 721 Q 500 336 1000 721" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 1050 Q 500 793 1000 1050" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1400" filter="url(#graingallery09after)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="728" font-size="75" text-anchor="middle" opacity="0.72">After</text>
+    <text x="500" y="812" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">CASE 09</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300" role="img" aria-label="Before">
+  <defs>
+    <linearGradient id="bggallery04before" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7ede6" />
+      <stop offset="55%" stop-color="#c3d1c2" />
+      <stop offset="100%" stop-color="#95a894" />
+    </linearGradient>
+    <filter id="graingallery04before" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="96" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softgallery04before"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1000" height="1300" fill="url(#bggallery04before)" />
+  <g filter="url(#softgallery04before)">
+    <circle cx="180" cy="104" r="677" fill="#e7ede6" opacity="0.27" />
+    <circle cx="910" cy="146" r="587" fill="#c3d1c2" opacity="0.30" />
+    <circle cx="702" cy="11" r="433" fill="#95a894" opacity="0.26" />
+    <circle cx="311" cy="657" r="644" fill="#e7ede6" opacity="0.37" />
+  </g>
+  <g>
+    <path d="M0 323 Q 500 71 1000 323" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 616 Q 500 217 1000 616" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 987 Q 500 611 1000 987" fill="none" stroke="#95a894" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1000" height="1300" filter="url(#graingallery04before)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="500" y="676" font-size="75" text-anchor="middle" opacity="0.72">Before</text>
+    <text x="500" y="754" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">CASE 04</text>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="The Maison">
+  <defs>
+    <linearGradient id="bgclinicinterior03" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3e8d2" />
+      <stop offset="55%" stop-color="#d9bd8c" />
+      <stop offset="100%" stop-color="#b9945c" />
+    </linearGradient>
+    <filter id="grainclinicinterior03" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="86" />
+      <feColorMatrix type="saturate" values="0" />
+      <feComponentTransfer><feFuncA type="linear" slope="0.09" /></feComponentTransfer>
+      <feComposite in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="softclinicinterior03"><feGaussianBlur stdDeviation="83" /></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bgclinicinterior03)" />
+  <g filter="url(#softclinicinterior03)">
+    <circle cx="1441" cy="916" r="590" fill="#f3e8d2" opacity="0.29" />
+    <circle cx="1546" cy="27" r="687" fill="#d9bd8c" opacity="0.47" />
+    <circle cx="1369" cy="971" r="361" fill="#b9945c" opacity="0.30" />
+    <circle cx="501" cy="132" r="558" fill="#f3e8d2" opacity="0.35" />
+  </g>
+  <g>
+    <path d="M0 268 Q 800 -33 1600 268" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 453 Q 800 197 1600 453" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+    <path d="M0 789 Q 800 578 1600 789" fill="none" stroke="#b9945c" stroke-opacity="0.16" stroke-width="1" />
+  </g>
+  <rect width="1600" height="1000" filter="url(#grainclinicinterior03)" opacity="0.5" />
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#2a2521">
+    <text x="800" y="520" font-size="75" text-anchor="middle" opacity="0.72">The Maison</text>
+    <text x="800" y="580" font-family="Helvetica, Arial, sans-serif" font-size="28" letter-spacing="12" text-anchor="middle" opacity="0.55">RECEPTION</text>
+  </g>
+</svg>
