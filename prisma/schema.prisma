@@ -1,0 +1,712 @@
+// Maison Esthétique — data model
+//
+// Money is always stored as integer minor units (cents) to avoid floating point
+// drift and to line up with the Stripe API. Times of day are stored as "HH:mm"
+// strings in clinic-local time; absolute instants use DateTime (UTC).
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum Role {
+  PATIENT
+  DOCTOR
+  EDITOR
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  DEACTIVATED
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  RESCHEDULED
+}
+
+enum TreatmentCategory {
+  INJECTABLES
+  FACIALS
+  SKIN
+  LASER
+  BODY
+  WELLNESS
+}
+
+enum ContentStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PaymentStatus {
+  REQUIRES_PAYMENT
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  INCOMPLETE
+}
+
+enum NotificationType {
+  APPOINTMENT
+  PAYMENT
+  SYSTEM
+  MARKETING
+  REVIEW
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum MessageStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum TokenType {
+  EMAIL_VERIFICATION
+  PASSWORD_RESET
+  TWO_FACTOR
+}
+
+enum ChatRole {
+  USER
+  ASSISTANT
+  SYSTEM
+}
+
+// ---------------------------------------------------------------------------
+// Identity & access
+// ---------------------------------------------------------------------------
+
+model User {
+  id             String     @id @default(cuid())
+  name           String?
+  email          String     @unique
+  emailVerified  DateTime?
+  image          String?
+  passwordHash   String?
+  role           Role       @default(PATIENT)
+  status         UserStatus @default(PENDING)
+  phone          String?
+  locale         String     @default("en")
+  marketingOptIn Boolean    @default(false)
+
+  twoFactorEnabled     Boolean   @default(false)
+  twoFactorSecret      String?
+  twoFactorConfirmedAt DateTime?
+
+  lastLoginAt  DateTime?
+  failedLogins Int       @default(0)
+  lockedUntil  DateTime?
+
+  stripeCustomerId String? @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts        Account[]
+  sessions        Session[]
+  authTokens      AuthToken[]
+  patient         Patient?
+  doctor          Doctor?
+  posts           BlogPost[]
+  reviews         Review[]
+  payments        Payment[]
+  subscriptions   Subscription[]
+  notifications   Notification[]
+  savedTreatments SavedTreatment[]
+  chatSessions    ChatSession[]
+  auditLogs       AuditLog[]
+
+  @@index([role])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+/// Single-use tokens for email verification, password reset and 2FA challenges.
+/// Only the SHA-256 hash of the token is persisted, so a database leak yields
+/// nothing replayable.
+model AuthToken {
+  id        String    @id @default(cuid())
+  userId    String
+  type      TokenType
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type])
+  @@index([expiresAt])
+}
+
+// ---------------------------------------------------------------------------
+// Clinic domain
+// ---------------------------------------------------------------------------
+
+model Doctor {
+  id                   String   @id @default(cuid())
+  userId               String?  @unique
+  slug                 String   @unique
+  name                 String
+  title                String   @default("Aesthetic Physician")
+  specialty            String
+  specialties          String[] @default([])
+  experienceYears      Int      @default(0)
+  biography            String   @db.Text
+  shortBio             String?
+  photoUrl             String?
+  languages            String[] @default([])
+  consultationFeeCents Int      @default(0)
+  rating               Float    @default(0)
+  reviewCount          Int      @default(0)
+  isActive             Boolean  @default(true)
+  displayOrder         Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user           User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  certifications DoctorCertification[]
+  availability   DoctorAvailability[]
+  timeOff        DoctorTimeOff[]
+  appointments   Appointment[]
+  reviews        Review[]
+  treatments     DoctorTreatment[]
+
+  @@index([isActive, displayOrder])
+}
+
+model DoctorCertification {
+  id       String  @id @default(cuid())
+  doctorId String
+  name     String
+  issuer   String?
+  year     Int?
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId])
+}
+
+/// Recurring weekly availability. `dayOfWeek` follows JS conventions (0 = Sunday).
+model DoctorAvailability {
+  id        String  @id @default(cuid())
+  doctorId  String
+  dayOfWeek Int
+  startTime String
+  endTime   String
+  isActive  Boolean @default(true)
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, dayOfWeek, startTime])
+  @@index([doctorId])
+}
+
+model DoctorTimeOff {
+  id       String   @id @default(cuid())
+  doctorId String
+  startsAt DateTime
+  endsAt   DateTime
+  reason   String?
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, startsAt])
+}
+
+model DoctorTreatment {
+  doctorId    String
+  treatmentId String
+
+  doctor    Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  treatment Treatment @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
+
+  @@id([doctorId, treatmentId])
+  @@index([treatmentId])
+}
+
+model Patient {
+  id           String    @id @default(cuid())
+  userId       String?   @unique
+  firstName    String
+  lastName     String
+  email        String
+  phone        String
+  dateOfBirth  DateTime?
+  gender       String?
+  addressLine  String?
+  city         String?
+  country      String?
+  medicalNotes String?   @db.Text
+  allergies    String[]  @default([])
+  skinType     String?
+  concerns     String[]  @default([])
+  consentAt    DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  appointments Appointment[]
+  reviews      Review[]
+
+  @@index([email])
+  @@index([phone])
+}
+
+model Treatment {
+  id                String            @id @default(cuid())
+  slug              String            @unique
+  name              String
+  category          TreatmentCategory
+  priceCents        Int
+  priceMaxCents     Int?
+  durationMinutes   Int
+  shortDescription  String
+  description       String            @db.Text
+  benefits          String[]          @default([])
+  aftercare         String[]          @default([])
+  contraindications String[]          @default([])
+  concerns          String[]          @default([])
+  downtime          String?
+  sessionsAdvised   String?
+  imageUrl          String?
+  isFeatured        Boolean           @default(false)
+  isActive          Boolean           @default(true)
+  displayOrder      Int               @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  appointments Appointment[]
+  reviews      Review[]
+  gallery      GalleryItem[]
+  savedBy      SavedTreatment[]
+  doctors      DoctorTreatment[]
+
+  @@index([category, isActive])
+  @@index([isFeatured])
+}
+
+model SavedTreatment {
+  userId      String
+  treatmentId String
+  createdAt   DateTime @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  treatment Treatment @relation(fields: [treatmentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, treatmentId])
+  @@index([treatmentId])
+}
+
+model Appointment {
+  id                 String            @id @default(cuid())
+  reference          String            @unique
+  patientId          String
+  doctorId           String
+  treatmentId        String?
+  scheduledFor       DateTime
+  endsAt             DateTime
+  durationMinutes    Int
+  status             AppointmentStatus @default(PENDING)
+  priceCents         Int               @default(0)
+  notes              String?           @db.Text
+  internalNotes      String?           @db.Text
+  cancellationReason String?
+  cancelledAt        DateTime?
+  confirmedAt        DateTime?
+  completedAt        DateTime?
+  reminderSentAt     DateTime?
+  followUpSentAt     DateTime?
+  source             String            @default("website")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  patient   Patient    @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  doctor    Doctor     @relation(fields: [doctorId], references: [id], onDelete: Restrict)
+  treatment Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+  payments  Payment[]
+  review    Review?
+
+  /// Last line of defence against two patients claiming the same slot.
+  @@unique([doctorId, scheduledFor])
+  @@index([patientId, scheduledFor])
+  @@index([status, scheduledFor])
+  @@index([scheduledFor])
+}
+
+model Review {
+  id            String           @id @default(cuid())
+  userId        String?
+  patientId     String?
+  doctorId      String?
+  treatmentId   String?
+  appointmentId String?          @unique
+  authorName    String
+  authorImage   String?
+  rating        Int
+  title         String?
+  body          String           @db.Text
+  status        ModerationStatus @default(PENDING)
+  isFeatured    Boolean          @default(false)
+  isVerified    Boolean          @default(false)
+  reply         String?          @db.Text
+  repliedAt     DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  patient     Patient?     @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  doctor      Doctor?      @relation(fields: [doctorId], references: [id], onDelete: SetNull)
+  treatment   Treatment?   @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([doctorId])
+  @@index([treatmentId])
+}
+
+// ---------------------------------------------------------------------------
+// Content
+// ---------------------------------------------------------------------------
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String
+  content        String        @db.Text
+  coverImage     String?
+  authorId       String?
+  authorName     String
+  category       String
+  tags           String[]      @default([])
+  status         ContentStatus @default(DRAFT)
+  publishedAt    DateTime?
+  readingMinutes Int           @default(4)
+  viewCount      Int           @default(0)
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  author User? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([status, publishedAt])
+  @@index([category])
+}
+
+model Faq {
+  id           String  @id @default(cuid())
+  question     String
+  answer       String  @db.Text
+  category     String  @default("General")
+  displayOrder Int     @default(0)
+  isPublished  Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category, displayOrder])
+}
+
+model GalleryItem {
+  id           String            @id @default(cuid())
+  title        String
+  description  String?
+  treatmentId  String?
+  category     TreatmentCategory
+  beforeUrl    String
+  afterUrl     String
+  width        Int               @default(1200)
+  height       Int               @default(1500)
+  sessions     String?
+  isPublished  Boolean           @default(true)
+  displayOrder Int               @default(0)
+
+  createdAt DateTime @default(now())
+
+  treatment Treatment? @relation(fields: [treatmentId], references: [id], onDelete: SetNull)
+
+  @@index([category, isPublished])
+}
+
+/// Key/value CMS blocks so marketing copy can be edited from the admin panel
+/// without a redeploy.
+model PageContent {
+  id          String        @id @default(cuid())
+  key         String        @unique
+  title       String
+  description String?
+  data        Json
+  status      ContentStatus @default(PUBLISHED)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Commerce
+// ---------------------------------------------------------------------------
+
+model Payment {
+  id                    String        @id @default(cuid())
+  userId                String?
+  appointmentId         String?
+  amountCents           Int
+  currency              String        @default("usd")
+  status                PaymentStatus @default(REQUIRES_PAYMENT)
+  description           String?
+  stripePaymentIntentId String?       @unique
+  stripeSessionId       String?       @unique
+  invoiceNumber         String?       @unique
+  invoiceUrl            String?
+  receiptUrl            String?
+  refundedCents         Int           @default(0)
+  metadata              Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user        User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model Subscription {
+  id                   String             @id @default(cuid())
+  userId               String
+  plan                 String
+  stripeSubscriptionId String             @unique
+  stripePriceId        String
+  status               SubscriptionStatus @default(INCOMPLETE)
+  currentPeriodEnd     DateTime?
+  cancelAtPeriodEnd    Boolean            @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Engagement & operations
+// ---------------------------------------------------------------------------
+
+model Notification {
+  id      String           @id @default(cuid())
+  userId  String
+  type    NotificationType @default(SYSTEM)
+  title   String
+  message String
+  link    String?
+  isRead  Boolean          @default(false)
+  readAt  DateTime?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+}
+
+model ContactMessage {
+  id      String        @id @default(cuid())
+  name    String
+  email   String
+  phone   String?
+  subject String
+  message String        @db.Text
+  status  MessageStatus @default(NEW)
+  source  String        @default("contact-form")
+
+  createdAt DateTime @default(now())
+
+  @@index([status, createdAt])
+}
+
+model NewsletterSubscriber {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  isConfirmed    Boolean   @default(false)
+  unsubscribedAt DateTime?
+  source         String    @default("website")
+
+  createdAt DateTime @default(now())
+}
+
+model Lead {
+  id       String     @id @default(cuid())
+  name     String
+  email    String?
+  phone    String?
+  interest String?
+  concerns String[]   @default([])
+  notes    String?    @db.Text
+  status   LeadStatus @default(NEW)
+  source   String     @default("ai-assistant")
+  score    Int        @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model ChatSession {
+  id        String   @id @default(cuid())
+  userId    String?
+  visitorId String
+  summary   String?
+  leadId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  messages ChatMessage[]
+
+  @@index([visitorId])
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  sessionId String
+  role      ChatRole
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  session ChatSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+}
+
+model AuditLog {
+  id        String  @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  ip        String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  name      String
+  path      String?
+  sessionId String?
+  userId    String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+  @@index([createdAt])
+}
